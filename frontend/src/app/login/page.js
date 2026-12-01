@@ -20,6 +20,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
+      // Send login details to FastAPI backend
       const response = await fetch(
         "http://127.0.0.1:8000/auth/login",
         {
@@ -34,8 +35,10 @@ export default function LoginPage() {
         }
       );
 
+      // Convert backend response into JSON
       const data = await response.json();
 
+      // Check whether login was successful
       if (!response.ok) {
         throw new Error(
           typeof data.detail === "string"
@@ -44,20 +47,23 @@ export default function LoginPage() {
         );
       }
 
-      // Temporary client-side login state.
-      // We'll implement secure token-based sessions next.
+      // Save logged-in user information temporarily
       sessionStorage.setItem(
         "nutriai_user",
         JSON.stringify(data.user)
       );
 
-      router.push("/");
+      // Redirect user to dashboard after successful login
+      router.push("/dashboard");
 
     } catch (err) {
+      // Display login or server error
       setError(
-        err.message || "Unable to connect to the server. Please try again."
+        err.message ||
+        "Unable to connect to the server. Please try again."
       );
     } finally {
+      // Stop loading indicator
       setLoading(false);
     }
   }
@@ -66,16 +72,21 @@ export default function LoginPage() {
     <main className="auth-page">
       <section className="auth-card">
 
+        {/* NutriAI brand */}
         <Link href="/" className="auth-brand">
           ✳ NutriAI
         </Link>
 
+        {/* Login heading */}
         <div className="auth-heading">
           <span>WELCOME BACK</span>
           <h1>Login to your account</h1>
-          <p>Continue your journey towards healthier habits.</p>
+          <p>
+            Continue your journey towards healthier habits.
+          </p>
         </div>
 
+        {/* Login form */}
         <form onSubmit={handleSubmit} className="auth-form">
 
           <label>Email address</label>
@@ -96,6 +107,7 @@ export default function LoginPage() {
             required
           />
 
+          {/* Show error if login fails */}
           {error && (
             <p
               role="alert"
@@ -109,17 +121,22 @@ export default function LoginPage() {
             </p>
           )}
 
+          {/* Login button */}
           <button type="submit" disabled={loading}>
             {loading ? "Logging in..." : "Login →"}
           </button>
 
         </form>
 
+        {/* Link to registration */}
         <p className="auth-switch">
           Don't have an account?{" "}
-          <Link href="/register">Create account</Link>
+          <Link href="/register">
+            Create account
+          </Link>
         </p>
 
+        {/* Back to homepage */}
         <Link href="/" className="back-home">
           ← Back to homepage
         </Link>

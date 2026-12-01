@@ -125,9 +125,9 @@ export default function ReportsPage() {
         padding: "35px 25px",
       }}
     >
-      <Link href="/" className="text-link">
-        ← Back to Dashboard
-      </Link>
+     <Link href="/dashboard" className="text-link">
+  ← Back to Dashboard
+</Link>
 
       <p className="eyebrow" style={{ marginTop: "35px" }}>
         YOUR NUTRITION JOURNEY

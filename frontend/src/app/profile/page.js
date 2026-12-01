@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -46,7 +47,7 @@ export default function ProfilePage() {
         );
 
         if (!savedUser?.id) {
-          setError("Please log in to view your nutrition profile.");
+          window.location.replace("/login");
           return;
         }
 
@@ -56,15 +57,17 @@ export default function ProfilePage() {
           `http://127.0.0.1:8000/profile/${savedUser.id}`
         );
 
-        const data = await response.json();
-
         if (response.status === 404) {
           setExistingProfile(false);
           return;
         }
 
+        const data = await response.json();
+
         if (!response.ok) {
-          throw new Error(data.detail || "Could not load your profile.");
+          throw new Error(
+            data.detail || "Could not load your profile."
+          );
         }
 
         setForm({
@@ -79,6 +82,7 @@ export default function ProfilePage() {
 
         setResult(data);
         setExistingProfile(true);
+
       } catch (err) {
         setError(err.message || "Unable to load your profile.");
       } finally {
@@ -168,6 +172,7 @@ export default function ProfilePage() {
           ? "Your nutrition profile has been updated successfully!"
           : "Your nutrition profile has been saved successfully!"
       );
+
     } catch (err) {
       setError(err.message || "Something went wrong.");
     } finally {
@@ -225,7 +230,8 @@ export default function ProfilePage() {
     } else {
       bmiCategory = "Obese";
       bmiColor = "#CC5A50";
-      bmiDescription = "Your BMI is in the adult obesity category.";
+      bmiDescription =
+        "Your BMI is in the adult obesity category.";
     }
   }
 
@@ -254,7 +260,9 @@ export default function ProfilePage() {
   return (
     <main className="profile-page">
       <div className="profile-container">
-        <Link href="/" className="profile-back">
+
+        {/* Corrected: return to dashboard, not homepage */}
+        <Link href="/dashboard" className="profile-back">
           ← Back to Dashboard
         </Link>
 
@@ -281,6 +289,7 @@ export default function ProfilePage() {
         )}
 
         <form onSubmit={handleSubmit} className="profile-form">
+
           <h2>Basic Information</h2>
 
           <div className="profile-grid">
@@ -461,6 +470,7 @@ export default function ProfilePage() {
               </button>
             </div>
           )}
+
         </form>
 
         {result && (
@@ -653,6 +663,7 @@ export default function ProfilePage() {
             </section>
           </>
         )}
+
       </div>
     </main>
   );

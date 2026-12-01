@@ -404,9 +404,9 @@ export default function FoodDiaryPage() {
   return (
     <main className="profile-page">
       <div style={{ maxWidth: "1000px", margin: "auto" }}>
-        <Link href="/" className="profile-back">
-          ← Back to Dashboard
-        </Link>
+      <Link href="/dashboard" className="text-link">
+  ← Back to Dashboard
+</Link>
 
         <div className="profile-heading">
           <span>YOUR DAILY FOOD TRACKER</span>
